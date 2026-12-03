@@ -5,13 +5,15 @@
  * CDN library tags (from NthView.libs), the JSON with "<" escaped as <,
  * validate.js and view.js inlined verbatim, then, in a view with engines
  * (AGENTS.md §5.6), the one assets/engine-<name>.js its data names, and the
- * bootstrap call. An
+ * bootstrap call. With --voice, the narration voice block follows the data
+ * block (AGENTS.md §6.1, scripts/build-voice.js). An
  * optional extra block (the lesson bar, see scripts/build-lesson.js) may be
  * appended after the bootstrap script.
  *
  * Usage:
  *   node scripts/build-html.js <view-dir> <data.json> <out.html>
  *   node scripts/build-html.js <view-dir> --example <out.html>   # data from references/complete-example.md
+ *   add --voice to either form to embed a spoken narration track (scripts/build-voice.js, AGENTS.md §6.1)
  *
  * As a module: require("./build-html.js").assemble(viewDir, data, { extraBody })
  * returns { html, errors, warnings, libs, engine }.
@@ -97,6 +99,7 @@ function assemble(viewDir, data, opts) {
     '  <script type="application/json" id="nthview-data">',
     json,
     "  </script>",
+    opts.voiceBlock || null,
     "",
     "  <script>",
     validateSrc,
@@ -125,9 +128,10 @@ function assemble(viewDir, data, opts) {
 module.exports = { assemble: assemble, loadView: loadView, exampleJson: exampleJson };
 
 if (require.main === module) {
-  var viewArg = process.argv[2], dataArg = process.argv[3], outPath = process.argv[4];
+  var argv = process.argv.slice(2).filter(function (a) { return a !== "--voice"; }), withVoice = argv.length !== process.argv.length - 2;
+  var viewArg = argv[0], dataArg = argv[1], outPath = argv[2];
   if (!viewArg || !dataArg || !outPath) {
-    console.error("usage: node scripts/build-html.js <view-dir> <data.json|--example> <out.html>");
+    console.error("usage: node scripts/build-html.js <view-dir> <data.json|--example> <out.html> [--voice]");
     process.exit(2);
   }
   var view;
@@ -139,11 +143,22 @@ if (require.main === module) {
   try { data = JSON.parse(rawJson); }
   catch (e) { console.error("$: could not parse JSON (" + e.message + ")"); process.exit(1); }
 
-  var out = assemble(view, data);
-  out.errors.forEach(function (e) { console.error("error    " + e.path + ": " + e.message); });
-  out.warnings.forEach(function (w) { console.error("warning  " + w.path + ": " + w.message); });
-  if (!out.html) { console.error("invalid: " + out.errors.length + " error(s); HTML not written"); process.exit(1); }
-  fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
-  fs.writeFileSync(path.resolve(outPath), out.html);
-  console.log("wrote " + path.relative(process.cwd(), path.resolve(outPath)) + " (" + out.html.length + " bytes, " + out.libs.length + " CDN librar" + (out.libs.length === 1 ? "y" : "ies") + (out.engine ? ", engine " + out.engine : "") + ")");
+  var finish = function (voice) {
+    var out = assemble(view, data, voice ? { voiceBlock: voice.block } : {});
+    out.errors.forEach(function (e) { console.error("error    " + e.path + ": " + e.message); });
+    out.warnings.forEach(function (w) { console.error("warning  " + w.path + ": " + w.message); });
+    if (!out.html) { console.error("invalid: " + out.errors.length + " error(s); HTML not written"); process.exit(1); }
+    fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
+    fs.writeFileSync(path.resolve(outPath), out.html);
+    console.log("wrote " + path.relative(process.cwd(), path.resolve(outPath)) + " (" + out.html.length + " bytes, " + out.libs.length + " CDN librar" + (out.libs.length === 1 ? "y" : "ies") + (out.engine ? ", engine " + out.engine : "") +
+      (voice ? ", voice " + voice.clips + " clip" + (voice.clips === 1 ? "" : "s") + " (" + voice.fresh + " new) " + Math.round(voice.seconds) + " s " + voice.lufs.toFixed(1) + " LUFS peak " + voice.peak.toFixed(1) + " dBTP" : "") + ")");
+  };
+  if (!withVoice) finish(null);
+  else {
+    /* AGENTS.md §6.1: the view says which strings are spoken; this tool knows no view */
+    var api = require(view.files.validate), check = api.validate(data);
+    if (!check.valid) finish(null);
+    else if (typeof api.validate.narration !== "function") { console.error(view.name + " has no narration to voice (its validate.js defines no validate.narration)"); process.exit(1); }
+    else require("./build-voice.js").voiceBlock(api.validate.narration(data)).then(finish, function (e) { console.error("voice: " + e.message); process.exit(1); });
+  }
 }

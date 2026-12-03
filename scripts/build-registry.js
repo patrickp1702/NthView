@@ -49,7 +49,8 @@ function allowedUrl(u) {
   return !!m && CDN_HOSTS.indexOf(m[1]) !== -1;
 }
 function stripDataBlock(html) {
-  return html.replace(/<script type="application\/json" id="nthview-data">[\s\S]*?<\/script>/, "");
+  /* the data, and the optional voice block (§6.1): base64 audio can spell any word */
+  return html.replace(/<script type="application\/json" id="nthview-(?:data|voice)">[\s\S]*?<\/script>/g, "");
 }
 var NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 var OS_JUNK = /^(\.DS_Store|Thumbs\.db|desktop\.ini|\._.*)$/;

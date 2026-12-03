@@ -72,14 +72,15 @@ import, read or depend on another view folder.
 
 ### What exists today
 
-Fifteen views live under `skills/` and are listed in `registry.js` and the
+Seventeen views live under `skills/` and are listed in `registry.js` and the
 gallery: `nthview-game`, `nthview-scenario-quiz`,
 `nthview-explorable`, `nthview-detective`, `nthview-concept-map`,
 `nthview-zoom-map`, `nthview-courier`,
 `nthview-highlights`, `nthview-dataflow`,
 `nthview-mechanism`, `nthview-timeline`, `nthview-compare`,
 `nthview-code-walkthrough`, `nthview-story`,
-`nthview-system-evolution`, plus the parent
+`nthview-system-evolution`, `nthview-film`, `nthview-splainer`, plus the
+parent
 skill `nthview`
 (§10). New views are added one at a time following §11. The former
 `nthview-sequence` view was merged into `nthview-dataflow`, whose single
@@ -105,6 +106,7 @@ NthView/
 ├── scripts/
 │   ├── build-registry.js          # scans skills/, docs/, lessons/; checks §3; writes registry.js
 │   ├── build-html.js              # assembles a standalone output file exactly as §6
+│   ├── build-voice.js             # speaks a view's narration for build-html.js --voice (§6.1)
 │   └── build-lesson.js            # builds a lesson: chapters + lesson bar + contents page + one-file lesson (§10)
 ├── docs/                          # single documents built WITH a view (outputs, not skills)
 ├── lessons/                       # multi-chapter lessons, one view per chapter (§8)
@@ -848,6 +850,10 @@ No other structure is permitted.
   <script type="application/json" id="nthview-data">
 {{serialised JSON, with every "<" replaced by "\u003c"}}
   </script>
+{{only when built with --voice (§6.1), the narration voice:
+  <script type="application/json" id="nthview-voice">
+  the voice block, one clip per line
+  </script>}}
 
   <script>
 {{full contents of scripts/validate.js, verbatim}}
@@ -889,7 +895,7 @@ Rules:
 8. A lesson chapter may carry one extra block after the bootstrap script:
    the lesson bar that `scripts/build-lesson.js` appends (previous, contents,
    next). It is self-contained, prefixed `nthview-lesson-`, and never touches
-   the view. No other additions are allowed.
+   the view. No other additions are allowed, except the voice block (rule 10).
 9. A lesson is also written as one shareable file,
    `lessons/<lesson-slug>/<lesson-slug>-lesson.html`, next to its contents
    page and chapter pages, which stay as they are. It is a lesson shell (an
@@ -908,6 +914,10 @@ Rules:
    chapter's §5.5 record to mark chapters started or done, and when the open
    chapter turns `done` it offers the next chapter and any other angles
    (§10).
+10. An output built with `--voice` carries one more block, directly after
+    the data block: `<script type="application/json" id="nthview-voice">`,
+    the narration spoken ahead of time (§6.1). `id="nthview-voice"` is a
+    fixed name. The data block is unchanged by it, byte for byte.
 
 The repo tool assembles this template exactly, including the library tags
 and the `\u003c` escaping, and is the recommended way to build any output:
@@ -917,7 +927,79 @@ node scripts/build-html.js skills/nthview-<view> data.json out.html
 ```
 
 Pass `--example` instead of `data.json` to use the complete example from the
-view's `references/schema.md`.
+view's `references/complete-example.md`.
+
+### 6.1 Narration voice (`--voice`)
+
+A view that narrates (a film, a story) may carry its voice inside the file,
+spoken once when the file is built, so every reader hears the same voice,
+offline, with no download and no wait:
+
+```bash
+node scripts/build-html.js skills/nthview-<view> data.json out.html --voice
+```
+
+```bash
+node scripts/build-html.js skills/nthview-<view> --example skills/nthview-<view>/examples/example.html --voice
+```
+
+It is opt-in and generic. `scripts/build-html.js` knows no view; the
+contract has three parts.
+
+1. **The view says what is spoken.** Its `scripts/validate.js` attaches one
+   more pure helper to the validate function (§5.2):
+   `validate.narration = function (data) { ... }`, returning the spoken
+   strings in playing order, one per narration unit (a line, a beat). It is
+   called only on valid data. A view without it cannot be built with
+   `--voice`; the tool says so and exits 1.
+2. **The tool speaks them.** `scripts/build-voice.js` speaks each string with
+   Kokoro-82M, voice `af_heart` (q8, on the CPU, at Kokoro's own speed:
+   playback speed belongs to the page), trims the silence at both ends of
+   each clip, applies **one** gain to the whole set so it sits at -16 LUFS
+   integrated with the true peak under -1.5 dB (lines keep their level
+   against each other), and encodes each clip as MP3 with `ffmpeg`. Raw
+   speech is cached by `sha1(voice + "\n" + string)`, so a rebuild speaks
+   only what changed and the same words always give the same audio.
+3. **The page plays them.** The block is one JSON object:
+
+   ```json
+   { "voice": "af_heart", "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+     "format": "mp3 as hexadecimal", "lufs": -16.2, "peak": -1.6,
+     "clips": [ { "key": "<sha1>", "text": "<the string>", "seconds": 4.31,
+                  "mp3": "494433..." } ] }
+   ```
+
+   `clips[i]` belongs to the i-th string of `validate.narration(data)`;
+   `mp3` is the clip's MP3 bytes as lowercase hexadecimal, which the view
+   turns into bytes (for an export) or a `data:` URI (for an audio element).
+   Hexadecimal, not base64: a long base64 string spells any short word by
+   chance, and name, secret and licence scanners then flag the audio.
+   `view.js` reads it with
+   `document.getElementById("nthview-voice")` and must check, clip by clip,
+   that `text` is what it is about to speak; a block that does not match
+   (other data, an edited line) is ignored, never half used. With a matching
+   block the view plays these clips and nothing else: no device voice, no
+   voice choice, timing taken from each clip's `seconds`. Without a block
+   the view behaves exactly as before.
+
+Rules:
+
+- Nothing is installed in this repository: no `package.json`, no
+  `node_modules`. Kokoro is looked up in `$NTHVIEW_VOICE_HOME` (default
+  `~/.cache/nthview-voice`); when it is missing the tool installs
+  `kokoro-js@1.2.1` there from `registry.npmjs.org` and prints that it does.
+  The model, about 90 MB, is fetched from `huggingface.co` on the first run.
+  The speech cache is `$NTHVIEW_VOICE_CACHE` (default
+  `<voice home>/voice-cache`). `ffmpeg` must be on the `PATH` or named in
+  `$FFMPEG`.
+- The block is data: `scripts/build-registry.js` skips it, like the data
+  block, when it checks an example for forbidden calls and URLs.
+- The clips are data inside the page; the `data:` URIs the view makes from
+  them are what §6 rule 5 already allows, and the page still fetches
+  nothing. Expect about 8 KB of page per second of speech (32 kbit/s MP3).
+- A view that supports `--voice` builds its `examples/example.html` with it,
+  and says in its `SKILL.md` that the flag exists and what it needs.
+- Lessons (`scripts/build-lesson.js`) build chapters without a voice block.
 
 ---
 
@@ -1182,6 +1264,9 @@ Copy into the task; every box must be ticked.
 
 **example.html (§6)**
 - [ ] Byte-for-byte follows the §6 template with the schema example.
+- [ ] A view that narrates: `validate.narration` returns the spoken strings,
+      the example is built with `--voice`, the page uses the block only when
+      every clip's `text` matches, and still works without one (§6.1).
 - [ ] Opens from the filesystem with no console errors and renders correctly.
 
 **Gallery registration (§7)**
