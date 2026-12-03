@@ -2594,16 +2594,16 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
   /* One hue, one meaning: info is "where you are" or what to act on, ok is safe or cheap, warn
      needs attention, bad is a blocker or a failure. Chart series use their own fixed slots
      (--nv-s1..6). Each theme is a selected set of values, not a filter. */
-  var LIGHT = "--nv-bg:#F6F7F9;--nv-fg:#2E3540;--nv-muted:#5F6975;--nv-faint:#666F7D;--nv-accent:#2368C9;--nv-border:#E4E7EA;--nv-border-2:#EEF1F3;--nv-border-3:#CDD3D9;--nv-error:#B62B22;" +
-    "--nv-surface:#FFFFFF;--nv-surface-2:#FBFCFD;--nv-surface-3:#F1F3F5;--nv-info:#2368C9;--nv-info-wash:#EDF4FE;--nv-info-edge:#C6DCF3;--nv-info-fill:#2368C9;" +
-    "--nv-ok:#25803D;--nv-ok-wash:#EDF7F0;--nv-ok-edge:#C6E3D0;--nv-warn:#9A6217;--nv-warn-wash:#FDF4E7;--nv-warn-edge:#EEDDBE;--nv-bad:#B62B22;--nv-bad-wash:#FCEDEB;--nv-bad-edge:#EBC6C2;" +
-    "--nv-edge:#858D99;--nv-node:#B9C0C8;--nv-barc:#D5DADF;--nv-on-fill:#FFFFFF;--nv-bar-bg:rgba(255,255,255,.94);--nv-shadow:0 1px 2px rgba(46,53,64,.05);--nv-shadow-2:0 4px 14px rgba(46,53,64,.12),0 1px 3px rgba(46,53,64,.06);" +
-    "--nv-grid:#E7E9EC;--nv-axis:#C2C7CD;--nv-s1:#257de0;--nv-s2:#f47230;--nv-s3:#00b894;--nv-s4:#f2a600;--nv-s5:#ee7fac;--nv-s6:#008a17;color-scheme:light;";
+  var LIGHT = "--nv-bg:#F6F7F9;--nv-fg:#2E3540;--nv-muted:#434C58;--nv-faint:#556070;--nv-accent:#1D5AAE;--nv-border:#E4E7EA;--nv-border-2:#EEF1F3;--nv-border-3:#858D99;--nv-error:#A3221A;" +
+    "--nv-surface:#FFFFFF;--nv-surface-2:#FBFCFD;--nv-surface-3:#F1F3F5;--nv-info:#1D5AAE;--nv-info-wash:#EDF4FE;--nv-info-edge:#C6DCF3;--nv-info-fill:#2368C9;" +
+    "--nv-ok:#1D6A32;--nv-ok-wash:#EDF7F0;--nv-ok-edge:#C6E3D0;--nv-warn:#7F500D;--nv-warn-wash:#FDF4E7;--nv-warn-edge:#EEDDBE;--nv-bad:#A3221A;--nv-bad-wash:#FCEDEB;--nv-bad-edge:#EBC6C2;" +
+    "--nv-edge:#7A828E;--nv-node:#B9C0C8;--nv-barc:#D5DADF;--nv-on-fill:#FFFFFF;--nv-bar-bg:rgba(255,255,255,.94);--nv-shadow:0 1px 2px rgba(46,53,64,.05);--nv-shadow-2:0 4px 14px rgba(46,53,64,.12),0 1px 3px rgba(46,53,64,.06);" +
+    "--nv-dim:.72;--nv-grid:#8A929E;--nv-axis:#6F7783;--nv-s1:#257de0;--nv-s2:#f47230;--nv-s3:#00b894;--nv-s4:#f2a600;--nv-s5:#ee7fac;--nv-s6:#008a17;color-scheme:light;";
   var DARK = "--nv-bg:#0E0E11;--nv-fg:#EDEDF0;--nv-muted:#A3A3AC;--nv-faint:#8B8B94;--nv-accent:#8B94E2;--nv-border:rgba(255,255,255,.10);--nv-border-2:rgba(255,255,255,.06);--nv-border-3:rgba(255,255,255,.18);--nv-error:#EF6B63;" +
     "--nv-surface:#16161A;--nv-surface-2:#1C1C21;--nv-surface-3:#232329;--nv-info:#8B94E2;--nv-info-wash:rgba(94,106,210,.13);--nv-info-edge:rgba(139,148,226,.35);--nv-info-fill:#5561C9;" +
     "--nv-ok:#3FB760;--nv-ok-wash:rgba(38,161,72,.11);--nv-ok-edge:rgba(63,183,96,.35);--nv-warn:#D4A72C;--nv-warn-wash:rgba(212,167,44,.11);--nv-warn-edge:rgba(212,167,44,.35);--nv-bad:#EF6B63;--nv-bad-wash:rgba(229,83,75,.11);--nv-bad-edge:rgba(239,107,99,.35);" +
     "--nv-edge:#80808B;--nv-node:#4B4B55;--nv-barc:#3A3A43;--nv-on-fill:#0E0E11;--nv-bar-bg:rgba(22,22,26,.94);--nv-shadow:none;--nv-shadow-2:0 6px 20px rgba(0,0,0,.45);" +
-    "--nv-grid:#2A2A31;--nv-axis:#474750;--nv-s1:#338ced;--nv-s2:#e76624;--nv-s3:#00a888;--nv-s4:#d28e05;--nv-s5:#e24d8b;--nv-s6:#0aac23;color-scheme:dark;";
+    "--nv-dim:.4;--nv-grid:#2A2A31;--nv-axis:#474750;--nv-s1:#338ced;--nv-s2:#e76624;--nv-s3:#00a888;--nv-s4:#d28e05;--nv-s5:#e24d8b;--nv-s6:#0aac23;color-scheme:dark;";
   var TONE_LIST = ["info", "ok", "warn", "bad"];
   /* r(".a,.b", "body"): every class gets the nthview- prefix and every selector the scope of a
      rendered page, so the error panel keeps the base look. */
@@ -2612,7 +2612,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
   }
   function tones(fn, withGone) { return TONE_LIST.concat(withGone ? ["gone"] : []).map(function (t) { return fn(t, t === "gone" ? "bad" : t); }).join("\n"); }
   function slots(fn) { return [1, 2, 3, 4, 5, 6].map(fn).join("\n"); }
-  var MONO11 = "font:500 11px var(--nv-mono);letter-spacing:.06em;";
+  var MONO11 = "font:500 12px var(--nv-mono);letter-spacing:.06em;";
 
   var CSS = [
     ".nthview{--nv-bg:#fff;--nv-fg:#111;--nv-muted:#555;--nv-accent:#2563eb;--nv-border:#ddd;--nv-error:#b91c1c;",
@@ -2627,13 +2627,13 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     /* ---- view-specific styles below, every class prefixed nthview- ---- */
     /* tokens: set only on a rendered page ([data-theme]), so the error panel keeps the base look */
     ".nthview-splainer[data-theme]{" + LIGHT + "--nv-sans:\"IBM Plex Sans\",ui-sans-serif,system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;--nv-mono:\"IBM Plex Mono\",ui-monospace,\"SF Mono\",Menlo,monospace;--nv-col:720px;" +
-      "max-width:none;margin:0;padding:0;min-height:100vh;font:16px/1.6 var(--nv-sans);overflow-wrap:break-word}",
+      "max-width:none;margin:0;padding:0;min-height:100vh;font:17px/1.62 var(--nv-sans);overflow-wrap:break-word}",
     "@media (prefers-color-scheme:dark){.nthview-splainer[data-theme=\"auto\"]{" + DARK + "}}",
     ".nthview-splainer[data-theme=\"dark\"]{" + DARK + "}",
     ".nthview-splainer[data-width=\"wide\"]{--nv-col:1040px}",
     ".nthview-splainer[data-width=\"full\"]{--nv-col:1640px}",
     r("a", "color:var(--nv-accent);text-underline-offset:2px"),
-    r("code", "font:.88em var(--nv-mono);background:var(--nv-surface-3);border-radius:4px;padding:1px 5px"),
+    r("code", "font-family:var(--nv-mono);font-size:max(12px,.88em);background:var(--nv-surface-3);border-radius:4px;padding:1px 5px"),
     r("pre code", "font:inherit;background:none;padding:0"),
     r("button", "font-family:inherit"),
     r(".sr", "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0"),
@@ -2655,13 +2655,13 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".seg button + button", "border-left:1px solid var(--nv-border-3)"),
     r(".seg button[aria-pressed=\"true\"]", "background:var(--nv-info-wash);color:var(--nv-fg);box-shadow:inset 0 -2px 0 var(--nv-accent)"),
     r(".layout", "display:grid;grid-template-columns:minmax(0,1fr)"),
-    r(".rail", "display:none;font-size:13.5px"),
+    r(".rail", "display:none;font-size:14px"),
     r(".rail-h", MONO11 + "text-transform:uppercase;color:var(--nv-faint);padding:0 8px 6px"),
     r(".rail ol", "list-style:none;margin:0;padding:0"),
     r(".rail a", "display:flex;gap:8px;align-items:baseline;padding:6px 8px;border-radius:6px;color:var(--nv-muted);text-decoration:none;line-height:1.35"),
     r(".rail a:hover", "background:var(--nv-surface-3);color:var(--nv-fg)"),
     r(".rail a[aria-current]", "background:var(--nv-info-wash);color:var(--nv-fg);font-weight:500"),
-    r(".rail-n", "font:500 11px var(--nv-mono);color:var(--nv-faint)"),
+    r(".rail-n", "font:500 12px var(--nv-mono);color:var(--nv-faint)"),
     r(".rail-t", "flex:1;min-width:0"),
     r(".rail-tick", "color:var(--nv-ok);font-size:12px;width:1em;flex:none"),
     ".nthview-splainer[data-theme].nthview-rail-open .nthview-rail{display:block;position:fixed;top:56px;left:8px;width:min(340px,calc(100vw - 16px));max-height:70vh;overflow:auto;z-index:40;background:var(--nv-surface);border:1px solid var(--nv-border-3);border-radius:10px;box-shadow:var(--nv-shadow-2);padding:12px 8px}",
@@ -2675,7 +2675,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".doc > .sec", "max-width:none"),
     r(".sec > .wide", "max-width:max(var(--nv-col),min(1150px,100%))"),
     r(".title", "font:600 clamp(26px,4.4vw,34px)/1.2 var(--nv-sans);letter-spacing:-.01em;margin-top:12px;margin-bottom:8px"),
-    r(".subtitle", "font:400 13px/1.5 var(--nv-mono);color:var(--nv-muted);margin-top:0;margin-bottom:0"),
+    r(".subtitle", "font:400 13.5px/1.5 var(--nv-mono);color:var(--nv-muted);margin-top:0;margin-bottom:0"),
     r(".short", "margin-top:28px"),
     r(".short-k,.ba-k,.gx-k", MONO11 + "text-transform:uppercase;color:var(--nv-faint)"),
     r(".short p", "font-size:clamp(18px,2.6vw,21px);line-height:1.5;margin:6px 0 0"),
@@ -2683,10 +2683,12 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".sec h2", "font:600 22px/1.3 var(--nv-sans);margin-top:0;margin-bottom:6px;display:flex;gap:12px;align-items:baseline;outline:none"),
     r(".num", "font:500 13px var(--nv-mono);color:var(--nv-faint);flex:none"),
     r(".lede", "color:var(--nv-muted);margin-top:0;margin-bottom:20px"),
+    /* about 75 characters a line: the block keeps the column, its right padding trims the measure */
+    r(".sec > .lede,.sec > .prose,.sec > .takeaway,.short p", "padding-right:max(0px,calc(var(--nv-col) - 60ch))"),
     r(".sec > * + *", "margin-top:16px"),
     r(".sec > .lede,.sec > h2 + *", "margin-top:0"),
     r(".sec-end", "height:1px;margin-top:0"),
-    r(".end", "margin-top:64px;padding-top:20px;border-top:1px solid var(--nv-border);font-size:14.5px;color:var(--nv-muted)"),
+    r(".end", "margin-top:64px;padding-top:20px;border-top:1px solid var(--nv-border);font-size:15.5px;color:var(--nv-muted)"),
     r(".end-text", "margin:0 0 8px"),
     r(".end-list", "list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px"),
     r(".end-link,.gx-link,.crumb", "background:none;border:0;padding:2px 0;color:var(--nv-accent);cursor:pointer;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:2px"),
@@ -2700,10 +2702,10 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".fig-body.pending", "min-height:220px;border-radius:6px;background:var(--nv-surface-2)"),
     r(".fig-body.pending-chart", "min-height:190px"),
     r(".scroll,.table-wrap", "overflow-x:auto;overscroll-behavior-x:contain"),
-    r(".takeaway", "font-size:14.5px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--nv-border-2)"),
+    r(".takeaway", "font-size:15.5px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--nv-border-2)"),
     r(".sec > .takeaway", "border-top:0;border-left:3px solid var(--nv-accent);padding:2px 0 2px 14px;font-size:16px;margin-left:auto;margin-right:auto"),
     r(".prov", "font-size:12px;color:var(--nv-muted);margin:10px 0 0"),
-    r(".tag", "font:500 10.5px var(--nv-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--nv-border-3);border-radius:4px;padding:1px 5px;color:var(--nv-muted);white-space:nowrap"),
+    r(".tag", "font:500 12px var(--nv-mono);letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--nv-border-3);border-radius:4px;padding:1px 5px;color:var(--nv-muted);white-space:nowrap"),
     r(".prose p,.more-in p,.alt p", "margin:0 0 12px"),
     r(".prose > :last-child,.more-in > :last-child,.alt > :last-child", "margin-bottom:0"),
     r(".prose h4,.more-in h4,.alt h4,.step-body h4", "margin:16px 0 6px;font-size:15.5px"),
@@ -2711,7 +2713,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r("blockquote", "margin:0 0 12px;padding-left:14px;border-left:3px solid var(--nv-border-3);color:var(--nv-muted)"),
     r(".codeblk", "border:1px solid var(--nv-border);border-radius:8px;background:var(--nv-surface-2);overflow:hidden;margin:0 0 12px"),
     r(".dg-code .codeblk", "margin:0"),
-    r(".codeblk-cap", "display:flex;justify-content:space-between;gap:12px;font:500 11.5px var(--nv-mono);color:var(--nv-muted);padding:6px 12px;border-bottom:1px solid var(--nv-border-2)"),
+    r(".codeblk-cap", "display:flex;justify-content:space-between;gap:12px;font:500 12px var(--nv-mono);color:var(--nv-muted);padding:6px 12px;border-bottom:1px solid var(--nv-border-2)"),
     r(".codeblk pre", "margin:0;padding:10px 0;overflow:auto;max-height:460px;font:13px/1.6 var(--nv-mono);tab-size:2"),
     r(".cl", "display:block;padding:0 12px;white-space:pre;transition:opacity .15s"),
     r(".cl-t:empty::after", "content:\" \""),
@@ -2720,11 +2722,11 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".tk-c", "color:var(--nv-faint);font-style:italic"),
     r(".tk-s,.tk-n", "color:var(--nv-muted)"),
     r(".tk-k", "font-weight:600"),
-    r(".is-story .cl:not(.f)", "opacity:.4"),
+    r(".is-story .cl:not(.f)", "opacity:var(--nv-dim)"),
     r(".cl.f", "background:var(--nv-info-wash);box-shadow:inset 3px 0 0 var(--nv-accent)"),
     r(".copyblock", "position:relative;border:1px solid var(--nv-border);border-radius:8px;background:var(--nv-surface-2);margin-top:12px"),
     r(".sec > .copyblock", "margin-top:16px"),
-    r(".copy-label", "font:500 11.5px var(--nv-mono);color:var(--nv-muted);padding:6px 12px;border-bottom:1px solid var(--nv-border-2)"),
+    r(".copy-label", "font:500 12px var(--nv-mono);color:var(--nv-muted);padding:6px 12px;border-bottom:1px solid var(--nv-border-2)"),
     r(".copyblock pre", "margin:0;padding:12px 84px 12px 12px;overflow-x:auto;font:13px/1.6 var(--nv-mono);white-space:pre"),
     r(".copy-btn", "position:absolute;right:5px;top:4px;padding:3px 9px;font-size:12px") + r(".copy-label + pre", "padding-right:12px") + r(".copy-label", "padding-right:76px"),
     r(".alts", "display:grid;gap:12px;grid-template-columns:minmax(0,1fr)"),
@@ -2738,34 +2740,34 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".glossary", "display:grid;grid-template-columns:minmax(110px,max-content) minmax(0,1fr);gap:8px 20px"),
     r(".glossary dt", "font-weight:600"),
     r(".glossary dd", "margin:0"),
-    r(".gl-src", "display:block;color:var(--nv-faint);font:11.5px var(--nv-mono);margin-top:2px"),
+    r(".gl-src", "display:block;color:var(--nv-faint);font:12px var(--nv-mono);margin-top:2px"),
     "@media (max-width:559px){" + r(".glossary", "grid-template-columns:minmax(0,1fr);gap:2px") + r(".glossary dd", "margin-bottom:10px") + "}",
     r(".sources", "display:grid;gap:14px"),
     r(".source", "margin:0;border-left:3px solid var(--nv-border-3);padding:2px 0 2px 14px"),
     r(".source blockquote", "margin:0;padding:0;border:0;color:var(--nv-fg);font-size:15px"),
-    r(".source figcaption", "font-size:13px;color:var(--nv-muted);margin-top:6px"),
+    r(".source figcaption", "font-size:14px;color:var(--nv-muted);margin-top:6px"),
     r(".src-note", "display:block"),
 
     /* tables, tiles, grid, before and after */
-    r(".table", "border-collapse:collapse;width:100%;font-size:14px"),
+    r(".table", "border-collapse:collapse;width:100%;font-size:15px"),
     r(".table th,.table td", "padding:8px 10px;border-bottom:1px solid var(--nv-border-2);text-align:left;vertical-align:top"),
-    r(".table thead th", "font:500 11.5px var(--nv-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--nv-faint);border-bottom:1px solid var(--nv-border-3)"),
+    r(".table thead th", "font:500 12px var(--nv-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--nv-faint);border-bottom:1px solid var(--nv-border-3)"),
     r(".table tbody th", "font-weight:600"),
     r(".table.compare", "min-width:480px"),
     r(".table td", "font-variant-numeric:tabular-nums"),
     r(".dot", "display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:var(--nv-node)"),
     r(".stats", "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px"),
     r(".stat", "border:1px solid var(--nv-border);border-left:3px solid var(--nv-node);border-radius:8px;padding:12px;background:var(--nv-surface-2);min-width:0"),
-    r(".stat-l", "font-size:12.5px;color:var(--nv-muted)"),
+    r(".stat-l", "font-size:13.5px;color:var(--nv-muted)"),
     r(".stat-v", "font:600 26px/1.2 var(--nv-sans);margin-top:2px"),
     r(".stat-d", "font:500 12.5px/1.4 var(--nv-sans);margin-top:2px"),
     r(".stat-n", "font-size:12px;color:var(--nv-muted);margin-top:4px"),
     r(".grid", "display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px"),
     r(".cell", "margin:0;background:var(--nv-surface);border:1px solid var(--nv-border);border-top:3px solid var(--nv-node);border-radius:10px;padding:14px;min-width:0"),
     r(".cell-head", "display:flex;gap:8px;align-items:center"),
-    r(".letter", "font:600 11px var(--nv-mono);width:20px;height:20px;border-radius:5px;background:var(--nv-surface-3);color:var(--nv-muted);display:inline-flex;align-items:center;justify-content:center;flex:none"),
+    r(".letter", "font:600 12px var(--nv-mono);width:20px;height:20px;border-radius:5px;background:var(--nv-surface-3);color:var(--nv-muted);display:inline-flex;align-items:center;justify-content:center;flex:none"),
     r(".cell-title", "margin:0;font-size:14.5px;flex:1;min-width:0"),
-    r(".cell-text", "margin:8px 0 0;font-size:14px;color:var(--nv-muted)"),
+    r(".cell-text", "margin:8px 0 0;font-size:15px;color:var(--nv-muted)"),
     tones(function (t) {
       return r(".tone-" + t + " > .dot", "background:var(--nv-" + t + ")") + r(".stat.tone-" + t, "border-left-color:var(--nv-" + t + ")") +
         r(".tone-" + t + " > .stat-d", "color:var(--nv-" + t + ")") + r(".cell.tone-" + t, "border-top-color:var(--nv-" + t + ")");
@@ -2774,7 +2776,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".ba-side", "border:1px solid var(--nv-border);border-radius:8px;padding:12px;background:var(--nv-surface-2)"),
     r(".ba-after", "border-color:var(--nv-info-edge);background:var(--nv-info-wash)"),
     r(".ba-title", "margin:2px 0 6px;font-size:15px"),
-    r(".ba ul", "margin:0;padding-left:18px;font-size:14px"),
+    r(".ba ul", "margin:0;padding-left:18px;font-size:15px"),
     r(".ba-arrow", "align-self:center;color:var(--nv-faint);font-size:20px"),
     "@media (max-width:639px){" + r(".ba", "grid-template-columns:minmax(0,1fr)") + r(".ba-arrow", "justify-self:center;transform:rotate(90deg)") + "}",
 
@@ -2782,14 +2784,16 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".dg-svg", "display:block;width:100%;height:auto;margin:0 auto"),
     r(".dg-svg text", "font-family:var(--nv-sans);font-size:13px;fill:var(--nv-fg)"),
     r(".dg-svg .lab", "font-weight:500"),
-    r(".dg-svg .sub,.dg-svg .m", "font-family:var(--nv-mono);font-size:11.5px;fill:var(--nv-muted)"),
-    r(".dg-info", "font-size:12.5px;line-height:1.5;color:var(--nv-muted);margin:8px 0 0;min-height:1.5em"),
-    r(".legend", "display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--nv-muted);margin:8px 0"),
+    r(".dg-svg .sub,.dg-svg .m", "font-family:var(--nv-mono);font-size:12.5px;fill:var(--nv-muted)"),
+    r(".dg-info", "font-size:13.5px;line-height:1.5;color:var(--nv-muted);margin:8px 0 0;min-height:1.5em"),
+    r(".legend", "display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--nv-muted);margin:8px 0"),
     r(".legend span", "display:inline-flex;align-items:center;gap:6px"),
     r(".sw", "width:22px;height:12px;overflow:visible;flex:none"),
     r(".lane", "fill:var(--nv-surface-2);stroke:var(--nv-border)"),
     r(".lane.alt", "fill:var(--nv-surface-3)"),
     r(".dg-svg .lane-l", MONO11 + "fill:var(--nv-faint)"),
+    /* the isometric drawing is about 1040 wide and is shown a little smaller, so its text starts larger to land at 12px or more */
+    r(".dg-layers .dg-svg .lane-l,.dg-layers .dg-svg .sub", "font-size:13px") + r(".dg-layers .dg-svg .lab", "font-size:13.5px"),
     r(".n,.e", "transition:opacity .15s"),
     r(".n", "outline-offset:3px"),
     r(".n > .b", "fill:var(--nv-surface);stroke:var(--nv-node);stroke-width:1"),
@@ -2802,7 +2806,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".s-dashed > .ln", "stroke-dasharray:6 4"),
     r(".s-dotted > .ln", "stroke-dasharray:1.5 4;stroke-linecap:round"),
     r(".dg-svg .el,.dg-svg .el2", "font-size:12px;fill:var(--nv-muted);paint-order:stroke;stroke:var(--nv-surface);stroke-width:4px;stroke-linejoin:round"),
-    r(".dg-svg .el2", "font-size:11.5px;fill:var(--nv-faint)"),
+    r(".dg-svg .el2", "font-size:12px;fill:var(--nv-faint)"),
     r(".ah", "fill:var(--nv-edge)"),
     tones(function (t, v) {
       return r(".t-" + t + " > .b", "fill:var(--nv-" + v + "-wash);stroke:var(--nv-" + v + "-edge)" + (t === "gone" ? ";stroke-dasharray:4 3" : "")) + r(".t-" + t + " > .nbar", "fill:var(--nv-" + v + ")") +
@@ -2826,7 +2830,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".fig-body > .seg", "margin-bottom:10px"),
     r(".life", "stroke:var(--nv-node);stroke-dasharray:3 4"),
     r(".mnum", "fill:var(--nv-surface);stroke:var(--nv-edge)"),
-    r(".dg-svg .mnum-t", "font:500 10px var(--nv-mono);fill:var(--nv-muted)"),
+    r(".dg-svg .mnum-t", "font:500 12px var(--nv-mono);fill:var(--nv-muted)"),
     r(".e.f > .mnum", "fill:var(--nv-info-fill);stroke:none"),
     r(".dg-svg .e.f > .mnum-t", "fill:#fff"),
     r(".plate", "fill:var(--nv-surface-3);stroke:var(--nv-node);opacity:.8"),
@@ -2837,12 +2841,12 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".box.h .face", "stroke:var(--nv-fg)"),
     r(".box.f .face", "stroke:var(--nv-accent);stroke-width:1.6"),
     r(".lbl", "pointer-events:none"),
-    r(".dg-svg .lbl .lab", "font-size:12px;paint-order:stroke;stroke:var(--nv-surface);stroke-width:3px;stroke-linejoin:round"),
+    r(".dg-svg .lbl .lab", "font-size:12.8px;paint-order:stroke;stroke:var(--nv-surface);stroke-width:3px;stroke-linejoin:round"),
     r(".mx-grid", "fill:var(--nv-surface);stroke:var(--nv-border-3)"),
     r(".mx-diag rect", "fill:var(--nv-surface-3)"),
     r(".mx-lines", "stroke:var(--nv-border-2);fill:none"),
     r(".mx-sep", "stroke:var(--nv-node);fill:none"),
-    r(".dg-svg .mx-band,.dg-svg .mx-cn", "font:500 10.5px var(--nv-mono);fill:var(--nv-faint)"),
+    r(".dg-svg .mx-band,.dg-svg .mx-cn", "font:500 12px var(--nv-mono);fill:var(--nv-faint)"),
     r(".mx-row > .b", "fill:transparent;stroke:none"),
     r(".dg-svg .mx-row .lab", "font-weight:400;font-size:12.5px"),
     r(".mx-cell > .hit", "fill:transparent;stroke:none;pointer-events:all"),
@@ -2853,17 +2857,17 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".dg-svg .mx-col.h .mx-cn", "fill:var(--nv-accent);font-weight:600"),
     r(".tl-rows rect", "fill:var(--nv-surface-2)"),
     r(".tl-axis path", "stroke:var(--nv-grid);fill:none"),
-    r(".dg-svg .tl-axis text", "font:400 11px var(--nv-mono);fill:var(--nv-faint)"),
+    r(".dg-svg .tl-axis text", "font:400 12px var(--nv-mono);fill:var(--nv-faint)"),
     r(".span > .rowhit", "fill:transparent"),
     r(".span > .b", "fill:var(--nv-node);stroke:none"),
     r(".dg-svg .span .lab", "font-weight:400;font-size:12.5px"),
-    r(".dg-svg .tl-dur", "font:500 11px var(--nv-mono);fill:var(--nv-muted)"),
+    r(".dg-svg .tl-dur", "font:500 12px var(--nv-mono);fill:var(--nv-muted)"),
     r(".dg-svg .tl-dur.in", "fill:var(--nv-fg)"),
     r(".dg-svg .span[class*=\"-t-\"] .tl-dur.in", "fill:var(--nv-on-fill)"),
     r(".span.h > .rowhit", "fill:var(--nv-surface-3)"),
     r(".span.h > .b,.span.f > .b", "stroke:var(--nv-fg);stroke-width:1.5"),
     r(".tl-marks path", "stroke:var(--nv-warn);stroke-dasharray:3 3;fill:none"),
-    r(".dg-svg .tl-marks text", "font:500 11px var(--nv-sans);fill:var(--nv-warn);paint-order:stroke;stroke:var(--nv-surface);stroke-width:3px"),
+    r(".dg-svg .tl-marks text", "font:500 12px var(--nv-sans);fill:var(--nv-warn);paint-order:stroke;stroke:var(--nv-surface);stroke-width:3px"),
 
     /* live graph and icicle */
     r(".gx-live", "display:grid;grid-template-columns:minmax(0,1fr);gap:12px"),
@@ -2877,7 +2881,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".dg-svg .glab", "font-size:12px;font-weight:400;paint-order:stroke;stroke:var(--nv-surface);stroke-width:3px;stroke-linejoin:round"),
     r(".x-dim", "opacity:.16"),
     r(".x-cur > .b", "stroke:var(--nv-accent);stroke-width:2.5;fill:var(--nv-info-wash)"),
-    r(".gx-panel", "border:1px solid var(--nv-border);border-radius:8px;background:var(--nv-surface-2);padding:12px;font-size:13.5px;align-self:start;min-width:0"),
+    r(".gx-panel", "border:1px solid var(--nv-border);border-radius:8px;background:var(--nv-surface-2);padding:12px;font-size:14.5px;align-self:start;min-width:0"),
     r(".gx-panel .gx-k + *", "margin-top:2px"),
     r(".gx-panel * + .gx-k", "margin-top:10px"),
     r(".gx-h", "margin:2px 0;font-size:15px"),
@@ -2900,14 +2904,14 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".story", "display:flex;flex-direction:column;gap:12px"),
     r(".story-dg", "min-width:0"),
     r(".story-panel", "border-top:1px solid var(--nv-border-2);padding-top:12px;min-width:0"),
-    "@media (min-width:900px){" + r(".story-list", "flex-direction:row;align-items:flex-start;gap:20px") + r(".story-list .story-dg", "flex:1 1 0") +
-      r(".story-list .story-panel", "flex:0 0 310px;border-top:0;padding-top:0;border-left:1px solid var(--nv-border-2);padding-left:20px") + "}",
+    "@media (min-width:900px){" + r(".story-list", "flex-direction:row;align-items:flex-start;gap:16px") + r(".story-list .story-dg", "flex:1 1 0") +
+      r(".story-list .story-panel", "flex:0 0 270px;border-top:0;padding-top:0;border-left:1px solid var(--nv-border-2);padding-left:16px") + "}",
     r(".step-head", "display:flex;flex-wrap:wrap;gap:8px;align-items:center"),
     r(".step-count", "font:500 12px var(--nv-mono);color:var(--nv-muted);min-width:7.5em;text-align:center"),
     r(".step-head .seg", "margin-left:auto"),
-    r(".step-body", "margin-top:12px;min-height:6em;font-size:14.5px"),
+    r(".step-body", "margin-top:12px;min-height:6em;font-size:16px"),
     r(".step-title", "margin:0 0 4px;font-size:16px"),
-    r(".step-what,.step-why", "margin:4px 0;font-size:14.5px"),
+    r(".step-what,.step-why", "margin:4px 0;font-size:15.5px"),
     r(".step-why", "color:var(--nv-muted)"),
     r(".step-body p", "margin:6px 0"),
     r(".step-body .codeblk,.step-list .codeblk", "margin-top:8px"),
@@ -2921,9 +2925,9 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     /* charts */
     r(".chart", "display:block;max-width:100%;height:auto;overflow:visible"),
     r(".chart text", "font-family:var(--nv-sans)"),
-    r(".tick", "font-size:11.5px;fill:var(--nv-muted);font-variant-numeric:tabular-nums"),
+    r(".tick", "font-size:12px;fill:var(--nv-muted);font-variant-numeric:tabular-nums"),
     r(".cat", "font-size:12.5px;fill:var(--nv-fg)"),
-    r(".val", "font-size:11.5px;fill:var(--nv-fg);font-variant-numeric:tabular-nums"),
+    r(".val", "font-size:12px;fill:var(--nv-fg);font-variant-numeric:tabular-nums"),
     r(".gl-h", "stroke:var(--nv-grid);stroke-width:1;fill:none"),
     r(".gl-0,.cross", "stroke:var(--nv-axis);stroke-width:1;fill:none"),
     slots(function (k) {
@@ -2943,7 +2947,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     r(".donut", "display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center"),
     r(".chart-donut", "flex:none"),
     r(".donut-v", "font:600 24px var(--nv-sans);fill:var(--nv-fg)"),
-    r(".donut-l", "font-size:11.5px;fill:var(--nv-muted)"),
+    r(".donut-l", "font-size:12px;fill:var(--nv-muted)"),
     r(".donut-legend", "list-style:none;margin:0;padding:0;font-size:13.5px;flex:1 1 200px;min-width:0"),
     r(".donut-legend li", "display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--nv-border-2)"),
     r(".donut-x", "font-weight:500;font-variant-numeric:tabular-nums"),
@@ -3437,7 +3441,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
   }
 
   /* Lanes as columns with lifelines, messages as numbered rows. */
-  var SQ = { head: 34, margin: 16, firstRow: 38, row: 44, note: 16, self: 22, minGap: 150, pad: 36 };
+  var SQ = { head: 34, margin: 16, firstRow: 38, row: 44, note: 16, self: 22, minGap: 150, pad: 68 };
   function layoutSequence(spec) {
     var lanes = spec.lanes.map(function (l) {
       return { id: l.id, label: l.label, tone: l.tone || "", note: l.note || "", w: Math.ceil(Math.max(96, textWidth(l.label, 13) + 32)) };
@@ -3453,12 +3457,12 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     messages.forEach(function (m) {
       var need;
       if (m.a === m.b) {
-        need = 48 + Math.max(m.labelW, textWidth(m.note, 11.5)) + 16;
+        need = 48 + Math.max(m.labelW, textWidth(m.note, 12)) + 16;
         if (m.a < gaps.length) gaps[m.a] = Math.max(gaps[m.a], need); else rightExtra = Math.max(rightExtra, need);
         return;
       }
       var lo = Math.min(m.a, m.b), hi = Math.max(m.a, m.b);
-      need = (Math.max(m.labelW, textWidth(m.note, 11.5)) + SQ.pad) / (hi - lo);
+      need = (Math.max(m.labelW, textWidth(m.note, 12)) + SQ.pad) / (hi - lo);
       for (var k = lo; k < hi; k++) gaps[k] = Math.max(gaps[k], need);
     });
     var x = SQ.margin + lanes[0].w / 2;
@@ -3493,7 +3497,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     });
     var maxCols = maxOf(rows, function (r) { return r.cols; });
     var P = function (x, y, z) { return [(x - y) * sq3, (x + y) * 0.5 - z]; };
-    var plateLabelW = function (t) { return textWidth(t.toUpperCase(), 11, true) + t.length * 0.66; };
+    var plateLabelW = function (t) { return textWidth(t.toUpperCase(), 12, true) + t.length * 0.66; };
     // one placement for a cell size and a plate drop. Plates step forward as they drop, so no
     // plate hides another and no box rises onto another plate
     function place(cell, gapZ) {
@@ -3511,7 +3515,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
       });
       var boxes = nodes.map(function (n) {
         var h = boxH(n), cs = [[n.cx - B, n.cy - B], [n.cx + B, n.cy - B], [n.cx + B, n.cy + B], [n.cx - B, n.cy + B]];
-        var centre = P(n.cx, n.cy, n.z + h), w = Math.max(textWidth(n.label, 12), n.sub ? textWidth(n.sub, 11.5, true) : 0) + 10;
+        var centre = P(n.cx, n.cy, n.z + h), w = Math.max(textWidth(n.label, 12), n.sub ? textWidth(n.sub, 12, true) : 0) + 10;
         return { id: n.id, label: n.label, sub: n.sub, note: n.note, li: n.li, size: n.size, tone: n.tone, dashed: n.dashed, cx: n.cx, cy: n.cy, z: n.z, height: h,
           top: cs.map(function (q) { return P(q[0], q[1], n.z + h); }), bottom: cs.map(function (q) { return P(q[0], q[1], n.z); }), centre: centre,
           labelBox: { x: centre[0] - w / 2, y: centre[1] - (n.sub ? 12 : 8), w: w, h: n.sub ? 30 : 16 } };
@@ -3909,12 +3913,12 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     svg.appendChild(sv("g", { class: c("edges") }, g.messages.map(function (m) {
       var self = m.a === m.b, dirn = m.x2 >= m.x1 ? 1 : -1;
       var d = self ? "M" + r1(m.x1) + "," + m.y + "h40v" + (SQ.self - 4) + "h-40" : "M" + r1(m.x1) + "," + m.y + "H" + r1(m.x2);
-      var bx = self ? m.x1 - 14 : m.x1 + dirn * 14, lx = self ? m.x1 + 48 : (m.x1 + m.x2) / 2, ly = self ? m.y + 13 : m.y - 8, anchor = self ? "start" : "middle";
+      var bx = self ? m.x1 - 16 : m.x1 + dirn * 16, lx = self ? m.x1 + 48 : (m.x1 + m.x2) / 2, ly = self ? m.y + 13 : m.y - 10, anchor = self ? "start" : "middle";
       return sv("g", { class: c("e msg" + (m.style !== "solid" ? " s-" + m.style : "") + (m.tone ? " t-" + m.tone : "")), "data-id": m.id, "data-from": m.from, "data-to": m.to }, [
         sv("path", { class: c("hit"), d: d }), sv("path", { class: c("ln"), d: d, "marker-end": markerRef(id, m.tone) }),
         svInline({ class: c("el"), x: r1(lx), y: r1(ly), "text-anchor": anchor }, m.label),
         m.note ? svInline({ class: c("el2"), x: r1(lx), y: r1(self ? ly + 15 : m.y + 17), "text-anchor": anchor }, m.note) : null,
-        sv("circle", { class: c("mnum"), cx: r1(bx), cy: m.y, r: "8" }), sv("text", { class: c("mnum-t"), x: r1(bx), y: m.y + 3.5, "text-anchor": "middle", text: String(m.n) })]);
+        sv("circle", { class: c("mnum"), cx: r1(bx), cy: m.y, r: "10" }), sv("text", { class: c("mnum-t"), x: r1(bx), y: m.y + 4.2, "text-anchor": "middle", text: String(m.n) })]);
     })));
     host.appendChild(div("scroll", [svg]));
     host.appendChild(el("ol", { class: c("sr") }, g.messages.map(function (m) { return el("li", { text: byId[m.from].label + " to " + byId[m.to].label + ": " + m.label.replace(/`/g, "") + (m.note ? " (" + m.note.replace(/`/g, "") + ")" : "") }); })));
@@ -3977,7 +3981,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     g.bands.forEach(function (bd) {
       var y = y0 + bd.from * S, h = (bd.to - bd.from + 1) * S;
       svg.appendChild(sv("path", { class: c("mx-sep"), d: "M16," + y + "H" + (x0 + n * S) + "M" + (x0 + bd.from * S) + "," + y0 + "V" + (y0 + n * S) }));
-      if (h >= textWidth(bd.group, 10.5, true) + 8) svg.appendChild(sv("text", { class: c("mx-band"), transform: "translate(27," + r1(y + h / 2) + ") rotate(-90)", "text-anchor": "middle", text: bd.group.toUpperCase() }));
+      if (h >= textWidth(bd.group, 12, true) + 8) svg.appendChild(sv("text", { class: c("mx-band"), transform: "translate(27," + r1(y + h / 2) + ") rotate(-90)", "text-anchor": "middle", text: bd.group.toUpperCase() }));
     });
     svg.appendChild(sv("g", { class: c("nodes") }, [].concat.apply([], g.rows.map(function (r) {
       var uses = g.cells.filter(function (cl) { return cl.from === r.id; }).map(function (cl) { return byId[cl.to].label; });
@@ -4019,7 +4023,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
       return [sv("path", { d: "M" + r1(t.x) + "," + top + "V" + bottom }), sv("text", { x: r1(t.x), y: top - 8, "text-anchor": "middle", text: tick(t.t) })];
     }))));
     svg.appendChild(sv("g", { class: c("nodes") }, g.spans.map(function (s) {
-      var dur = fmt(s.end - s.start), inside = s.w > textWidth(dur, 11.5, true) + 14;
+      var dur = fmt(s.end - s.start), inside = s.w > textWidth(dur, 12, true) + 14;
       return sv("g", partAttrs("n span" + (s.tone ? " t-" + s.tone : ""), s.id, say([s.label, "from " + fmt(s.start) + " to " + fmt(s.end), "takes " + dur, TONE_WORD[s.tone], s.note])), [
         sv("rect", { class: c("rowhit"), x: "16", y: s.y - 4, width: g.width - 32, height: "28" }),
         sv("text", { class: c("lab"), x: 24 + s.indent, y: s.y + 14, text: fit(s.label, g.x0 - 30 - s.indent, 12.5) }),
@@ -4027,7 +4031,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
         sv("text", { class: c("tl-dur" + (inside ? " in" : "")), x: r1(inside ? s.x + s.w - 6 : s.x + s.w + 6), y: s.y + 14, "text-anchor": inside ? "end" : "start", text: dur })]);
     })));
     svg.appendChild(sv("g", { class: c("tl-marks") }, [].concat.apply([], g.marks.map(function (m) {
-      var right = m.x + 4 + textWidth(m.label, 11) > g.width - 8;
+      var right = m.x + 4 + textWidth(m.label, 12) > g.width - 8;
       return [sv("path", { d: "M" + r1(m.x) + "," + top + "V" + (bottom + 14) }), svInline({ x: r1(m.x + (right ? -4 : 4)), y: bottom + 13, "text-anchor": right ? "end" : "start" }, m.label)];
     }))));
     host.appendChild(div("scroll", [svg]));
@@ -4489,7 +4493,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     var max = stacked ? maxOf(totals) : maxOf(series, function (se) { return maxOf(se.values); });
     var step = niceStep(max || 1, W > 520 ? 5 : 3), top = Math.ceil((max || 1) / step - 1e-9) * step;
     var above = W < 440, labelW = above ? 0 : Math.min(maxOf(cats, function (ct) { return textWidth(ct, 12.5); }) + 14, W * 0.32);
-    var valueW = textWidth(withUnit(top, unit), 11.5) + 12, x0 = labelW + 2, plotW = Math.max(60, W - x0 - valueW);
+    var valueW = textWidth(withUnit(top, unit), 12) + 12, x0 = labelW + 2, plotW = Math.max(60, W - x0 - valueW);
     var T = multi && !stacked ? 14 : 18, gap = 2, n = stacked || !multi ? 1 : series.length;
     var bandH = n * T + (n - 1) * gap, rowH = (above ? 18 : 0) + bandH + 14, H = cats.length * rowH + 26, tips = [];
     var svg = sv("svg", { class: c("chart"), viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "group", "aria-label": b.title });
@@ -4539,7 +4543,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     var lo0 = min >= 0 ? 0 : min, step = niceStep((max - lo0) || 1, 4), lo = Math.floor(lo0 / step + 1e-9) * step, hi = Math.max(lo + step, Math.ceil(max / step - 1e-9) * step);
     var ticks = [];
     for (var t = lo; t <= hi + 1e-9; t += step) ticks.push(Math.round(t * 1e6) / 1e6);
-    var H = W < 440 ? 200 : 250, left = maxOf(ticks, function (v) { return textWidth(fmtNum(v), 11.5); }) + 10, topY = 12, bottom = H - 28;
+    var H = W < 440 ? 200 : 250, left = maxOf(ticks, function (v) { return textWidth(fmtNum(v), 12); }) + 10, topY = 12, bottom = H - 28;
     var Y = function (v) { return bottom - ((v - lo) / (hi - lo)) * (bottom - topY); };
     // direct labels at the line ends, only when they do not collide; the legend is always there
     var ends = series.map(function (se) { return Y(se.values[n - 1]); }), direct = series.length <= 4 && W >= 440;
@@ -4562,9 +4566,9 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
       grid.appendChild(sv("path", { class: c(v === lo ? "gl-0" : "gl-h"), d: "M" + r1(left) + "," + r1(Y(v)) + "H" + r1(right) }));
       grid.appendChild(sv("text", { class: c("tick"), x: r1(left - 6), y: r1(Y(v) + 4), "text-anchor": "end", text: fmtNum(v) }));
     });
-    var every = Math.max(1, Math.ceil((maxOf(xs, function (s) { return textWidth(s, 11.5); }) + 10) / sx));
+    var every = Math.max(1, Math.ceil((maxOf(xs, function (s) { return textWidth(s, 12); }) + 10) / sx));
     if (numeric) { /* ticks at round values of the data range, not at the data points */
-      var xStep = niceStep(xSpan, clamp(Math.floor((right - left) / (maxOf(xs, function (s) { return textWidth(s, 11.5); }) + 22)), 2, 7));
+      var xStep = niceStep(xSpan, clamp(Math.floor((right - left) / (maxOf(xs, function (s) { return textWidth(s, 12); }) + 22)), 2, 7));
       for (var tv = Math.ceil(xv[0] / xStep - 1e-9) * xStep; tv <= xv[n - 1] + xSpan * 1e-9; tv += xStep) {
         var tx = XV(tv);
         grid.appendChild(sv("path", { class: c("gl-0"), d: "M" + r1(tx) + "," + bottom + "v4" }));
@@ -4771,7 +4775,7 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
 
     function visual(b, bkey) {
       var chart = b.type === "chart", host = div("fig-body pending" + (chart ? " pending-chart" : ""));
-      var fig = el("figure", { class: c("fig card " + (chart ? "fig-chart" : "dg dg-" + b.diagram) + (b.wide ? " wide" : "")) }, [el("figcaption", { class: c("fig-title"), text: b.title }), host]);
+      var fig = el("figure", { class: c("fig card " + (chart ? "fig-chart" : "dg dg-" + b.diagram) + ((b.wide || b.diagram === "layers") ? " wide" : "")) }, [el("figcaption", { class: c("fig-title"), text: b.title }), host]);
       if (chart) { var prov = provenanceNode(b); if (prov) fig.appendChild(prov); }
       if (b.takeaway) fig.appendChild(takeawayNode(b.takeaway));
       lazy(fig, host, function (w) {
